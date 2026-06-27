@@ -1,87 +1,144 @@
 # Kubernetes CI/CD Deployment Platform
 
-A cloud-native deployment platform demonstrating containerization, Kubernetes orchestration, and CI/CD automation using FastAPI, Docker, Kubernetes, and GitHub Actions.
+![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.136-green?logo=fastapi)
+![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?logo=docker)
+![Kubernetes](https://img.shields.io/badge/Kubernetes-Orchestration-326CE5?logo=kubernetes)
+![GitHub Actions](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?logo=githubactions)
+
+A cloud-native deployment platform demonstrating **containerization**, **Kubernetes orchestration**, and **CI/CD automation** using **FastAPI**, **Docker**, **Kubernetes**, and **GitHub Actions**.
+
+The project showcases production-oriented deployment practices including rolling updates, health probes, resource management, and automated validation.
 
 ---
 
-## Screenshots
+# Screenshots
 
-### GitHub Actions CI Pipeline
+## GitHub Actions CI Pipeline
 
 ![GitHub Actions](assets/github-actions.png)
 
-### Kubernetes Deployment
+## Kubernetes Deployment
 
 ![Kubernetes Cluster](assets/kubernetes-cluster.png)
 
 ---
 
-## Features
+# Overview
 
-- FastAPI Application
-- Docker Containerization
-- Kubernetes Deployment
-- Multi-Replica Pod Architecture
-- Kubernetes Service Exposure
-- GitHub Actions CI/CD Pipeline
-- Automated Docker Image Build
-- Kubernetes Manifest Validation
-- Scalable Infrastructure Design
+This project demonstrates how a containerized FastAPI application can be deployed to Kubernetes while following modern DevOps practices.
 
----
+The platform includes:
 
-## Tech Stack
+* FastAPI REST API
+* Docker containerization
+* Kubernetes Deployments
+* Kubernetes Services
+* Health monitoring
+* Rolling updates
+* GitHub Actions CI pipeline
 
-### Backend
-
-- Python
-- FastAPI
-- Uvicorn
-
-### Containerization
-
-- Docker
-
-### Orchestration
-
-- Kubernetes
-- Deployments
-- Pods
-- Services
-
-### CI/CD
-
-- GitHub Actions
+The objective is to demonstrate a complete cloud-native deployment workflow from source code to Kubernetes workloads.
 
 ---
 
-## Architecture
+# Deployment Architecture
 
 ```text
-Developer Push
-      │
-      ▼
+Developer
+     │
+     ▼
+Git Push
+     │
+     ▼
 GitHub Repository
-      │
-      ▼
-GitHub Actions CI Pipeline
-      │
-      ▼
+     │
+     ▼
+GitHub Actions CI
+     │
+     ▼
 Docker Image Build
-      │
-      ▼
+     │
+     ▼
 Kubernetes Deployment
-      │
-      ▼
-Pods (Replicas)
-      │
-      ▼
+     │
+     ▼
+Replica Pods
+     │
+     ▼
 Kubernetes Service
 ```
 
 ---
 
-## Project Structure
+# Kubernetes Architecture
+
+```text
+                    Kubernetes Cluster
+
+                 ┌──────────────────────┐
+                 │      Deployment      │
+                 └──────────┬───────────┘
+                            │
+              ┌─────────────┴─────────────┐
+              │                           │
+        FastAPI Pod                FastAPI Pod
+              │                           │
+              └─────────────┬─────────────┘
+                            │
+                    Kubernetes Service
+                            │
+                            ▼
+                         Clients
+```
+
+---
+
+# Features
+
+* FastAPI REST API
+* Docker containerization
+* Kubernetes Deployment
+* Multi-replica architecture
+* Kubernetes Service exposure
+* Rolling Update strategy
+* Readiness Probe
+* Liveness Probe
+* Resource Requests & Limits
+* Health endpoint (`/health`)
+* Production-oriented Dockerfile
+* GitHub Actions CI pipeline
+* Docker image validation
+* Kubernetes manifest validation
+
+---
+
+# Technology Stack
+
+## Backend
+
+* Python
+* FastAPI
+* Uvicorn
+
+## Containerization
+
+* Docker
+
+## Orchestration
+
+* Kubernetes
+* Deployments
+* Pods
+* Services
+
+## CI/CD
+
+* GitHub Actions
+
+---
+
+# Project Structure
 
 ```text
 k8s-cicd-deployment-platform/
@@ -93,13 +150,13 @@ k8s-cicd-deployment-platform/
 │   ├── deployment.yaml
 │   └── service.yaml
 │
-├── .github/
-│   └── workflows/
-│       └── ci.yml
-│
 ├── assets/
 │   ├── github-actions.png
 │   └── kubernetes-cluster.png
+│
+├── .github/
+│   └── workflows/
+│       └── ci.yml
 │
 ├── Dockerfile
 ├── requirements.txt
@@ -108,68 +165,57 @@ k8s-cicd-deployment-platform/
 
 ---
 
-## API Endpoint
+# Quick Start
 
-### Root Endpoint
-
-```http
-GET /
-```
-
-### Response
-
-```json
-{
-  "message": "Kubernetes CI/CD Deployment Platform"
-}
-```
-
----
-
-## Local Development
-
-### Clone Repository
+## Clone Repository
 
 ```bash
 git clone https://github.com/h2-erdogan/k8s-cicd-deployment-platform.git
+
 cd k8s-cicd-deployment-platform
 ```
 
-### Install Dependencies
+## Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Run Application
+## Run Locally
 
 ```bash
 uvicorn app.main:app --reload
 ```
 
-Application URL:
+Application:
 
 ```text
 http://localhost:8000
 ```
 
+Swagger UI:
+
+```text
+http://localhost:8000/docs
+```
+
 ---
 
-## Docker
+# Docker
 
-### Build Image
+## Build Image
 
 ```bash
 docker build -t k8s-cicd-platform .
 ```
 
-### Run Container
+## Run Container
 
 ```bash
 docker run -p 8002:8000 k8s-cicd-platform
 ```
 
-Application URL:
+Application:
 
 ```text
 http://localhost:8002
@@ -177,69 +223,165 @@ http://localhost:8002
 
 ---
 
-## Kubernetes Deployment
+# Kubernetes Deployment
 
-### Apply Resources
+Deploy resources:
 
 ```bash
 kubectl apply -f k8s/
 ```
 
-### Verify Deployment
+Verify resources:
 
 ```bash
 kubectl get deployments
-```
-
-```bash
 kubectl get pods
-```
-
-```bash
 kubectl get services
 ```
+---
 
-Expected Output:
+# API Endpoints
+
+| Method | Endpoint  | Description             |
+| ------ | --------- | ----------------------- |
+| GET    | `/`       | Application information |
+| GET    | `/health` | Health check endpoint   |
+
+---
+
+## Example Response
+
+### GET /
+
+```json
+{
+  "message": "Kubernetes CI/CD Deployment Platform"
+}
+```
+
+### GET /health
+
+```json
+{
+  "status": "healthy"
+}
+```
+
+---
+
+# Health Monitoring
+
+The application exposes a dedicated health endpoint used by Kubernetes probes.
+
+```http
+GET /health
+```
+
+This endpoint enables:
+
+* Kubernetes Readiness Probes
+* Kubernetes Liveness Probes
+* External monitoring systems
+* Container health validation
+
+---
+
+# Kubernetes Deployment Features
+
+The deployment manifest includes several production-oriented Kubernetes features.
+
+## Readiness Probe
+
+The readiness probe verifies when the application is ready to receive traffic.
 
 ```text
-NAME           READY   UP-TO-DATE   AVAILABLE
-k8s-cicd-app   2/2     2            2
+Endpoint:
+/health
 ```
+
+Benefits:
+
+* Prevents traffic before application startup
+* Improves deployment reliability
+* Supports rolling updates
 
 ---
 
-## Scaling
+## Liveness Probe
 
-Scale application replicas:
+The liveness probe continuously checks application health.
 
-```bash
-kubectl scale deployment k8s-cicd-app --replicas=4
-```
+Benefits:
 
-Verify:
-
-```bash
-kubectl get pods
-```
+* Automatic pod recovery
+* Improved availability
+* Self-healing workloads
 
 ---
 
-## CI/CD Pipeline
+## Resource Management
 
-The GitHub Actions workflow automatically performs:
+The deployment defines CPU and memory requests and limits.
 
-- Repository Checkout
-- Python Environment Setup
-- Dependency Installation
-- Docker Image Build
-- Kubernetes Manifest Validation
+```text
+Requests
+CPU:    100m
+Memory: 128Mi
 
-Pipeline executes automatically on:
+Limits
+CPU:    500m
+Memory: 256Mi
+```
 
-- Push Events
-- Pull Requests
+Benefits:
 
-Workflow File:
+* Predictable scheduling
+* Better cluster utilization
+* Resource isolation
+
+---
+
+## Rolling Update Strategy
+
+The Deployment uses Kubernetes Rolling Updates.
+
+Benefits:
+
+* Zero-downtime deployments
+* Controlled rollout
+* High availability
+
+---
+
+# Kubernetes Resources
+
+| Resource        | Purpose                      |
+| --------------- | ---------------------------- |
+| Deployment      | Manages application replicas |
+| Pods            | Run FastAPI containers       |
+| Service         | Exposes application          |
+| Readiness Probe | Traffic validation           |
+| Liveness Probe  | Health monitoring            |
+
+---
+
+# CI/CD Pipeline
+
+GitHub Actions automatically performs:
+
+* Repository checkout
+* Python environment setup
+* Dependency installation
+* Python syntax validation
+* Docker image build
+* Kubernetes manifest validation
+
+The workflow runs automatically on:
+
+* Push events
+* Pull requests
+
+Workflow file:
 
 ```text
 .github/workflows/ci.yml
@@ -247,61 +389,89 @@ Workflow File:
 
 ---
 
-## Kubernetes Resources
+# Design Decisions
 
-### Deployment
+The project follows several production-oriented DevOps practices.
 
-- 2 Replica Pods
-- FastAPI Container
-- Container Port 8000
+## Containerization
 
-### Service
+* Lightweight Python image
+* Non-root container user
+* Dockerized FastAPI application
 
-- NodePort Service
-- Internal Cluster Networking
-- External Access Support
+## Kubernetes
 
----
+* Multi-replica deployment
+* Rolling updates
+* Readiness probes
+* Liveness probes
+* Resource requests and limits
 
-## Achievements
+## CI/CD
 
-- Containerized FastAPI application using Docker
-- Deployed workloads to Kubernetes
-- Implemented multi-replica deployment architecture
-- Configured Kubernetes Services and Deployments
-- Automated build validation with GitHub Actions
-- Established a CI/CD workflow for deployment validation
-- Demonstrated cloud-native application deployment practices
+* Automated validation
+* Docker image build
+* Kubernetes manifest validation
 
----
+## Backend
 
-## Future Improvements
-
-### Cloud Deployment
-
-- Azure Kubernetes Service (AKS)
-- Azure Container Registry (ACR)
-- Azure DevOps Integration
-
-### Infrastructure as Code
-
-- Terraform
-- Helm Charts
-
-### Monitoring
-
-- Prometheus
-- Grafana
-
-### Security
-
-- Kubernetes Secrets
-- RBAC Configuration
-- Container Image Scanning
+* FastAPI REST API
+* Health endpoint
+* Lightweight application design
 
 ---
 
-## Author
+# Key Highlights
+
+* Cloud-native deployment architecture
+* Kubernetes orchestration
+* Docker containerization
+* Multi-replica deployment
+* Health monitoring
+* Rolling update strategy
+* Resource management
+* CI automation with GitHub Actions
+* Production-oriented Kubernetes configuration
+
+---
+
+# Future Improvements
+
+## Cloud
+
+* Azure Kubernetes Service (AKS)
+* Amazon Elastic Kubernetes Service (EKS)
+* Google Kubernetes Engine (GKE)
+
+## Infrastructure as Code
+
+* Terraform
+* Helm Charts
+
+## Security
+
+* Kubernetes Secrets
+* RBAC
+* Network Policies
+* Container image scanning
+
+## Monitoring
+
+* Prometheus
+* Grafana
+* Alertmanager
+
+## GitOps
+
+* Argo CD
+* Flux CD
+
+---
+
+# Author
 
 **Hasibe Erdogan**
 
+GitHub:
+
+https://github.com/h2-erdogan
